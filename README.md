@@ -76,3 +76,9 @@ function ConnectedRoom({ room }: { room: RoomClient }) {
 ## Documentation
 
 - [docs.meshagent.com](https://docs.meshagent.com/)
+
+## Participant-token renewal
+
+With the default room client, `useRoomConnection` calls `authorization` for each reconnect. Fetch a fresh room connection from an authenticated backend or account client. `staticAuthorization` remains available but cannot renew an expired token. A custom `roomClientFactory` owns its renewal behavior. A changed project, room, or WebSocket URL requires a new room connection.
+
+Expiration and not-before checks remain enforced with no implicit clock skew. Renewal requires current authority; exchanging a participant token preserves its expiry and revocation bindings. See [participant token lifetime documentation](../meshagent-docs/rest_api/participant_tokens.mdx).

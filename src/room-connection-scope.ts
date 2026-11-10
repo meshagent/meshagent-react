@@ -7,6 +7,7 @@ import {
   RoomMessageEvent,
   RoomServerException,
   WebSocketClientProtocol,
+  roomConnectionTokenProvider,
 } from '@meshagent/meshagent';
 
 import type { RoomConnectionInfo } from '@meshagent/meshagent';
@@ -196,6 +197,7 @@ export function useRoomConnection({
             protocolFactory: WebSocketClientProtocol.createFactory({
               url: connectionInfo.roomUrl,
               token: connectionInfo.jwt,
+              tokenProvider: roomConnectionTokenProvider(connectionInfo, authorization),
             }),
           });
         }
