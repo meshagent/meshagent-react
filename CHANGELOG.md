@@ -1,3 +1,6 @@
+## [Unreleased]
+- useRoomConnection now reauthorizes internal reconnects instead of reusing the initial participant token.
+
 ## [0.58.1]
 - Managed Agent route specifications now support IAP-protected file content while continuing to reject service-port options.
 

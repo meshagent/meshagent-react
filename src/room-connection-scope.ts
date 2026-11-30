@@ -7,6 +7,7 @@ import {
   RoomMessageEvent,
   RoomServerException,
   WebSocketClientProtocol,
+  roomConnectionTokenProvider,
 } from '@meshagent/meshagent';
 
 import type { RoomConnectionInfo } from '@meshagent/meshagent';
@@ -108,7 +109,12 @@ export function useRoomConnection({
   const [error, setError] = useState<unknown>(null);
 
   const clientRef = useRef<RoomClient | null>(null);
+  const authorizationRef = useRef(authorization);
   const cancelConnectionRef = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    authorizationRef.current = authorization;
+  }, [authorization]);
 
   useEffect(() => {
     let cancelled = false;
@@ -171,7 +177,7 @@ export function useRoomConnection({
         try {
           setState('authorizing');
           setError(null);
-          connectionInfo = await authorization();
+          connectionInfo = await authorizationRef.current();
         } catch (nextError) {
           if (cancelled) {
             return;
@@ -196,6 +202,7 @@ export function useRoomConnection({
             protocolFactory: WebSocketClientProtocol.createFactory({
               url: connectionInfo.roomUrl,
               token: connectionInfo.jwt,
+              tokenProvider: roomConnectionTokenProvider(connectionInfo, () => authorizationRef.current()),
             }),
           });
         }
